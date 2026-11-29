@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish Runehold to CurseForge.
+"""Publish Runesmith to CurseForge.
 
     CURSEFORGE_TOKEN=... python3 scripts/curseforge.py publish --version 1.2.3 --notes notes.md
 
@@ -21,7 +21,7 @@ import urllib.request
 import uuid
 
 API = "https://minecraft.curseforge.com/api"
-USER_AGENT = "Nicolas-s-minecraft-mods/Runehold (release workflow)"
+USER_AGENT = "Nicolas-s-minecraft-mods/Runesmith (release workflow)"
 TYPES = ("release", "beta", "alpha")
 LOADER = "NeoForge"
 ENVIRONMENTS = ("Client", "Server")
