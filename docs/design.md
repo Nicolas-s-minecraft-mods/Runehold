@@ -1,6 +1,6 @@
-# Runehold design
+# Runesmith design
 
-Runehold is a mod for Minecraft 1.21.1 (NeoForge). It changes the balance of the enchantments, with an anvil that has no level cap. The mod needs no other mod.
+Runesmith is a mod for Minecraft 1.21.1 (NeoForge). It changes the balance of the enchantments, with an anvil that has no level cap. The mod needs no other mod.
 
 ## Anvil
 
@@ -19,7 +19,7 @@ Classes: `AnvilRules`, `AnvilCost`, `KeyedValues`, `MergeRule`.
 - A rename adds 1 level. Each incompatible enchantment adds 1 level. A book with only incompatible enchantments gives no result. An operation that changes nothing gives no result. The anvil still takes damage.
 - The anvil does not enchant a stack of more than one item. A cost above 32,767 levels gives no result: the menu sends the cost to the client as a short.
 - The client shows the cost in place of "Too Expensive!" (red when the player has too few levels). It shows a level with no translation as a number, for example "Efficiency 20".
-- The anvil recipes of other mods have priority: the listener of Runehold runs last, and does nothing when another mod sets an output.
+- The anvil recipes of other mods have priority: the listener of Runesmith runs last, and does nothing when another mod sets an output.
 - With `enabled = false`, the anvil is vanilla, and the levels above X have no number.
 - The listener runs on the server and on the client: the menu calculates its result on the two sides.
 
@@ -44,7 +44,7 @@ Example with the default factors (k = 0.5, r = 1) and the weights of the vanilla
 
 ## Configuration
 
-Section `anvil` of `runehold-server.toml`, in the `serverconfig` folder of each world. The config screen of the mod list shows the same values, in English and in French.
+Section `anvil` of `runesmith-server.toml`, in the `serverconfig` folder of each world. The config screen of the mod list shows the same values, in English and in French.
 
 | Value | Default | Meaning |
 | --- | --- | --- |
@@ -62,16 +62,20 @@ Section `anvil` of `runehold-server.toml`, in the `serverconfig` folder of each 
 
 ## Worlds of Folkhold Balance
 
-Runehold has no items, no entities and no saved data. A world of Folkhold Balance loses nothing. The enchantments of high levels and the `repair_cost` of the items stay on the items. The rules have the same section and the same values, in a config file with a new name. To keep changed values on a server:
+Runesmith has no items, no entities and no saved data. A world of Folkhold Balance loses nothing. The enchantments of high levels and the `repair_cost` of the items stay on the items. The rules have the same section and the same values, in a config file with a new name. To keep changed values on a server:
 
 1. Stop the server.
 2. Open `serverconfig/folkhold_balance-server.toml` of the world.
-3. Copy the values of the section `[anvil]` to the same section of `serverconfig/runehold-server.toml`. If this file does not exist, start the server one time with Runehold to make it.
+3. Copy the values of the section `[anvil]` to the same section of `serverconfig/runesmith-server.toml`. If this file does not exist, start the server one time with Runesmith to make it.
 4. Start the server.
 
-Do not use Runehold and the anvil rules of Folkhold Balance in the same game. Only one of the two listeners then sets the result of the anvil.
+Do not use Runesmith and the anvil rules of Folkhold Balance in the same game. Only one of the two listeners then sets the result of the anvil.
+
+## Ids of the namespace `runehold`
+
+Some worlds and servers use the config file `runehold-server.toml`. When the config file `runesmith-server.toml` does not exist, the mod copies `runehold-server.toml` of the same folder (class `LegacyIds`). The folders are `config`, `defaultconfigs` and the folder `serverconfig` of the world. The mod has no registered objects and no saved data, so a world needs no other change.
 
 ## Tests
 
 - JUnit (`src/test`): the costs (`AnvilCostTest`), the config entries `id=value` (`KeyedValuesTest`) and the merge rules (`MergeRuleTest`).
-- GameTest (`src/gametest`, template `runehold:bench`): `AnvilGameTests`. A mock player uses an anvil menu and takes the result as a click does. The tests check the costs, the levels above the vanilla max, the repairs, the rename and the limits. They also check the recipes of other mods and the vanilla anvil with `enabled = false`.
+- GameTest (`src/gametest`, template `runesmith:bench`): `AnvilGameTests`. A mock player uses an anvil menu and takes the result as a click does. The tests check the costs, the levels above the vanilla max, the repairs, the rename and the limits. They also check the recipes of other mods and the vanilla anvil with `enabled = false`.

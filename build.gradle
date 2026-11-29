@@ -1,4 +1,4 @@
-// The Runehold mod: one project, with the sources of the mod (main), the unit tests (test) and the in-game tests
+// The Runesmith mod: one project, with the sources of the mod (main), the unit tests (test) and the in-game tests
 // (gametest).
 //
 //   ./gradlew build                      compiles, checks the format and the translations, runs the unit tests
@@ -227,7 +227,7 @@ publishing {
         }
     }
     repositories {
-        // GitHub Packages, for the mods that compile against Runehold.
+        // GitHub Packages, for the mods that compile against Runesmith.
         maven {
             name = 'GitHubPackages'
             url = uri('https://maven.pkg.github.com/nicolas-s-minecraft-mods/runehold')

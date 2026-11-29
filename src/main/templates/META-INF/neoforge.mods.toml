@@ -9,14 +9,14 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "${mod_authors}"
 displayURL = "https://github.com/Nicolas-s-minecraft-mods/Runehold"
-logoFile = "runehold_logo.png"
+logoFile = "runesmith_logo.png"
 logoBlur = false
 # The mod list shows the translated description (key: fml.menu.mods.info.description.<mod_id>) when it exists.
 description = '''${mod_description}'''
 
 # The anvil shows high levels and has no "Too Expensive!" limit.
 [[mixins]]
-config = "runehold.mixins.json"
+config = "runesmith.mixins.json"
 
 [[dependencies.${mod_id}]]
 modId = "neoforge"

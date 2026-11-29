@@ -1,6 +1,6 @@
-# Runehold
+# Runesmith
 
-<img src="docs/runehold_logo.png" alt="Logo of Runehold" width="128">
+<img src="docs/runesmith_logo.png" alt="Logo of Runesmith" width="128">
 
 NeoForge mod: balance of the enchantments, with an anvil that has no level cap.
 
@@ -22,7 +22,7 @@ The mod needs no other mod. The rules and the configuration are in [docs/design.
 
 ## Worlds of Folkhold Balance
 
-A world of Folkhold Balance can use Runehold for the anvil rules. The world loses nothing. The config file has a new name (`runehold-server.toml`). To keep changed values, copy the section `[anvil]` to the new file. The steps are in [docs/design.md](docs/design.md#worlds-of-folkhold-balance).
+A world of Folkhold Balance can use Runesmith for the anvil rules. The world loses nothing. The config file has a new name (`runesmith-server.toml`). To keep changed values, copy the section `[anvil]` to the new file. The steps are in [docs/design.md](docs/design.md#worlds-of-folkhold-balance).
 
 ## Contribute
 
