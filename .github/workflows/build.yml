@@ -97,8 +97,8 @@ jobs:
       - name: Upload the jars
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: runehold-mod
-          path: build/libs/runehold-*.jar
+          name: runesmith-mod
+          path: build/libs/runesmith-*.jar
           if-no-files-found: error
 
   unit-tests:
@@ -143,6 +143,6 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: runehold-gametest-logs
+          name: runesmith-gametest-logs
           path: run-gametest/logs
           if-no-files-found: ignore

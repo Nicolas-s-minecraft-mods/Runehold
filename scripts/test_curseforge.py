@@ -26,28 +26,28 @@ class CurseForgeTest(unittest.TestCase):
             curseforge.game_versions(VERSIONS, TYPES, "1.99")
 
     def test_metadata_has_the_notes_and_the_versions(self):
-        data = curseforge.metadata("1.2.3", "Notes", {"mod_name": "Runehold"}, [10, 20], "beta")
+        data = curseforge.metadata("1.2.3", "Notes", {"mod_name": "Runesmith"}, [10, 20], "beta")
 
-        self.assertEqual("Runehold 1.2.3", data["displayName"])
+        self.assertEqual("Runesmith 1.2.3", data["displayName"])
         self.assertEqual("markdown", data["changelogType"])
         self.assertEqual([10, 20], data["gameVersions"])
         self.assertEqual("beta", data["releaseType"])
 
     def test_multipart_has_the_metadata_and_the_file(self):
         with tempfile.TemporaryDirectory() as folder:
-            path = pathlib.Path(folder) / "runehold-1.2.3.jar"
+            path = pathlib.Path(folder) / "runesmith-1.2.3.jar"
             path.write_bytes(b"JAR")
 
             body = curseforge.multipart("b", {"a": 1}, path)
 
         self.assertIn(b'name="metadata"', body)
         self.assertIn(json.dumps({"a": 1}).encode(), body)
-        self.assertIn(b'filename="runehold-1.2.3.jar"', body)
+        self.assertIn(b'filename="runesmith-1.2.3.jar"', body)
         self.assertTrue(body.endswith(b"--b--\r\n"))
 
     def test_no_project_publishes_nothing(self):
         with tempfile.TemporaryDirectory() as folder:
-            pathlib.Path(folder, "gradle.properties").write_text("mod_id=runehold\ncurseforge_project_id=\n")
+            pathlib.Path(folder, "gradle.properties").write_text("mod_id=runesmith\ncurseforge_project_id=\n")
             cwd = os.getcwd()
             os.chdir(folder)
             try:

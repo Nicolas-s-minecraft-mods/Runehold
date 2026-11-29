@@ -1,0 +1,17 @@
+{
+  "runesmith.name": "Runesmith",
+  "fml.menu.mods.info.description.runesmith": "Balance of the enchantments, with an anvil that has no level cap.",
+  "runesmith.configuration.title": "Runesmith configuration",
+  "runesmith.configuration.anvil": "Anvil",
+  "runesmith.configuration.anvilEnabled": "Use the anvil rules",
+  "runesmith.configuration.mergeRule": "Merge rule of the levels",
+  "runesmith.configuration.enchantCostFactor": "Enchantment cost factor",
+  "runesmith.configuration.operationCost": "Cost of an operation",
+  "runesmith.configuration.weights": "Weights of the enchantments",
+  "runesmith.configuration.repairEnchantFactor": "Repair factor of the enchantments",
+  "runesmith.configuration.repairBaseCost": "Base cost of a repair by material",
+  "runesmith.configuration.repairDefaultBaseCost": "Default base cost of a repair",
+  "runesmith.configuration.priorWorkPenalty": "Prior work penalty",
+  "runesmith.configuration.levelCaps": "Level caps",
+  "runesmith.configuration.absoluteMaxLevel": "Absolute maximum level"
+}
